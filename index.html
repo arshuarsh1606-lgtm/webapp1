@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>For Someone Special</title>
+
+    <style>
+        body {
+            margin: 0;
+            background-color: black;
+            color: white;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            font-family: 'Courier New', monospace;
+            flex-direction: column;
+            overflow: hidden;
+            transition: opacity 1s ease;
+        }
+
+        #text {
+            font-size: 22px;
+            text-align: center;
+            min-height: 60px;
+        }
+
+        #continueBtn {
+            margin-top: 30px;
+            padding: 12px 25px;
+            font-size: 16px;
+            border: none;
+            border-radius: 25px;
+            background: linear-gradient(45deg, #ff4e8b, #8b5cf6);
+            color: white;
+            cursor: pointer;
+            display: none;
+            transition: 0.3s ease;
+        }
+
+        #continueBtn:hover {
+            transform: scale(1.1);
+            box-shadow: 0 0 20px #ff4e8b;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Background Music -->
+    <audio id="bgMusic" loop>
+        <source src="music.mp3" type="audio/mpeg">
+    </audio>
+
+    <div id="text"></div>
+    <button id="continueBtn" onclick="goNext()">Click to continue ✨</button>
+
+    <script>
+        const messages = [
+            "Hey...",
+            "Don't rush.",
+            "This is for you.",
+            "26th February.",
+            "The day someone very special was born."
+        ];
+
+        let i = 0;
+        let j = 0;
+        let currentText = "";
+
+        function typeEffect() {
+            if (i < messages.length) {
+                if (j < messages[i].length) {
+                    currentText += messages[i].charAt(j);
+                    document.getElementById("text").innerHTML = currentText;
+                    j++;
+                    setTimeout(typeEffect, 50);
+                } else {
+                    setTimeout(() => {
+                        currentText = "";
+                        j = 0;
+                        i++;
+                        typeEffect();
+                    }, 1200);
+                }
+            } else {
+                document.getElementById("continueBtn").style.display = "block";
+            }
+        }
+
+        // Start typing
+        typeEffect();
+
+        // Music starts on first click anywhere
+        const music = document.getElementById("bgMusic");
+        music.volume = 0.4;
+
+        document.addEventListener("click", function() {
+            music.play();
+        }, { once: true });
+
+        function goNext() {
+            document.body.style.opacity = "0";
+            setTimeout(() => {
+                alert("Timeline page will open next 💖");
+                // Later replace alert with:
+                // window.location.href = "timeline.html";
+            }, 1000);
+        }
+    </script>
+
+</body>
+</html>
